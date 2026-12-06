@@ -79,3 +79,32 @@ After a successful `counter.commit()`, Java still calls `close()`, but the `clos
 
 The slide’s final line—**“Snapshot scope: counters only”**—defines the separation of responsibilities. The Memento restores the counter; the repository handles SQL rollback; the interactor delays task-list changes and success output. Account creation follows the same arrangement using the global user-ID counter in [UserFactory.java][user-factory] and its caretaker, [SignUpInteractor.java][sign-up].
 
+---
+
+## Methods in the entity layer to support the Memento pattern
+
+The implementation lives in [TaskFactory.java][task-factory] and [UserFactory.java][user-factory]. Each factory defines its own inner `CounterMemento` class.
+
+These methods enable the pattern:
+
+| Class | Method | Purpose |
+|---|---|---|
+| Both factories | `beginCounterChange()` | Creates a Memento that captures the current counter. Rejects overlapping snapshot scopes. |
+| `TaskFactory.CounterMemento` | `getProposedNextTaskUniqueId()` | Returns the tentative next-task counter for persistence. |
+| `UserFactory.CounterMemento` | `getProposedNextUniqueId()` | Returns the tentative next-user counter for persistence. |
+| Both `CounterMemento` classes | `commit()` | Accepts the changed counter and closes the snapshot after SQL succeeds. This method performs no SQL. |
+| Both `CounterMemento` classes | `close()` | Restores the saved counter if the snapshot remains uncommitted. After commitment, it does nothing. |
+| Both `CounterMemento` classes | `ensureOpen()` | A private helper that prevents reading the proposed counter or committing after closure. |
+
+Two additional method pairs support this behavior:
+
+- **`generateNextTaskUniqueId()` / `generateNextUniqueId()`** allocate an ID and increment the working counter—the change protected by the snapshot.
+- **`getNextTaskUniqueId()` / `getNextUniqueId()`** expose the committed counter. While a Memento is active, they return its saved value.
+
+The snapshot is captured during Memento creation through a private field initializer, for example:
+
+```java
+private final int savedNextTaskUniqueId = nextTaskUniqueId;
+```
+
+Because `CounterMemento` implements **`AutoCloseable`**, try-with-resources automatically calls `close()` when execution leaves the scope, including when an exception occurs.
