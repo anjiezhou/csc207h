@@ -83,7 +83,7 @@ The slide’s final line—**“Snapshot scope: counters only”**—defines the
 
 ## Methods in the entity layer to support the Memento pattern
 
-The implementation lives in [TaskFactory.java][task-factory] and [UserFactory.java][user-factory]. Each factory defines its own inner `CounterMemento` class.
+The implementation lives in `TaskFactory.java` and `UserFactory`. Each factory defines its own inner `CounterMemento` class.
 
 These methods enable the pattern:
 
