@@ -4,11 +4,11 @@ Suppose the next available task ID is **7**. Creating a task allocates ID 7 and 
 
 The three roles on the slide correspond directly to the implementation:
 
-| Pattern role | Project component | Responsibility |
-|---|---|---|
-| **Originator** | `TaskFactory` or `UserFactory` | Owns the counter being protected. |
-| **Memento** | Each factory’s inner `CounterMemento` | Privately saves the original counter value. |
-| **Caretaker** | `CreateTaskInteractor` or `SignUpInteractor` | Opens the snapshot scope and decides when to commit it. |
+| Pattern role    | Project component                            | Responsibility                                          |
+|-----------------|----------------------------------------------|---------------------------------------------------------|
+| **Originator**  | `TaskFactory` or `UserFactory`               | Owns the counter being protected.                       |
+| **Memento**     | Each factory’s inner `CounterMemento`        | Privately saves the original counter value.             |
+| **Caretaker**   | `CreateTaskInteractor` or `SignUpInteractor` | Opens the snapshot scope and decides when to commit it. |
 
 The task-creation flow works as follows.
 
