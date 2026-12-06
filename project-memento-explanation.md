@@ -1,3 +1,5 @@
+## Explaining the project presentation slide on the Memento pattern
+
 The slide explains how the project keeps **stored data and the factory’s in-memory ID counter consistent when creation fails**. This explanation follows slide 4, “Memento protects factory counters,” and its speaker notes in the [presentation][presentation].
 
 Suppose the next available task ID is **7**. Creating a task allocates ID 7 and advances the factory’s counter to 8. If saving that task fails, SQL can roll back the database changes, but it cannot automatically undo changes to a Java object. The Memento supplies that second rollback.
